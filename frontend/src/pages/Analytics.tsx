@@ -5,6 +5,8 @@ import { AnalyticsResult, Survey } from '../types';
 import { McqChart, RatingChart, TrendChart } from '../components/Charts';
 import { ArrowLeft } from 'lucide-react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
+
 export default function Analytics() {
   const { id } = useParams();
   const [analytics, setAnalytics] = useState<AnalyticsResult | null>(null);
@@ -15,8 +17,8 @@ export default function Analytics() {
     const fetchData = async () => {
       try {
         const [surveyRes, analyticsRes] = await Promise.all([
-          axios.get(`http://localhost:5001/api/surveys/${id}`),
-          axios.get(`http://localhost:5001/api/surveys/${id}/analytics`)
+          axios.get(`${API_URL}/surveys/${id}`),
+          axios.get(`${API_URL}/surveys/${id}/analytics`)
         ]);
         setSurvey(surveyRes.data);
         setAnalytics(analyticsRes.data);

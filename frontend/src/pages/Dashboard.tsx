@@ -5,6 +5,8 @@ import SurveyTable from '../components/SurveyTable';
 import CreateSurveyModal from '../components/CreateSurveyModal';
 import { Plus } from 'lucide-react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
+
 export default function Dashboard() {
   const [surveys, setSurveys] = useState<Survey[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -12,7 +14,7 @@ export default function Dashboard() {
 
   const fetchSurveys = async () => {
     try {
-      const res = await axios.get('http://localhost:5001/api/surveys');
+      const res = await axios.get(`${API_URL}/surveys`);
       setSurveys(res.data);
     } catch (error) {
       console.error('Failed to fetch surveys');
@@ -28,7 +30,7 @@ export default function Dashboard() {
   const handleDelete = async (id: number) => {
     if (!confirm('Are you sure you want to delete this survey?')) return;
     try {
-      await axios.delete(`http://localhost:5001/api/surveys/${id}`);
+      await axios.delete(`${API_URL}/surveys/${id}`);
       fetchSurveys();
     } catch (error) {
       alert('Failed to delete survey');

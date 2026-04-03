@@ -12,12 +12,7 @@ SurveyFlow is a complete, full-stack open-source feedback collection tool. It fe
 
 ## 🚀 Live Demo
 
-*If hosted, a link would be placed here.*
-
-## 📸 Screenshots
-
-![Dashboard Placeholder](https://via.placeholder.com/800x400.png?text=Admin+Dashboard+Screenshot)
-*(Placeholder - Admin Dashboard showing surveys and metrics)*
+[Your Live Demo URL will go here]
 
 ## 🛠️ Local Setup Steps
 
@@ -43,7 +38,7 @@ Follow these steps to run SurveyFlow on your local machine.
    ```bash
    npm install
    ```
-3. Copy `.env.example` to `.env` and fill in your MySQL credentials (if they differ from Root defaults):
+3. Copy `.env.example` to `.env` and fill in your MySQL credentials:
    ```bash
    cp .env.example .env
    ```
@@ -61,23 +56,52 @@ Follow these steps to run SurveyFlow on your local machine.
    ```bash
    npm install
    ```
-3. Start the frontend Vite development server:
+3. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+4. Start the frontend Vite development server:
    ```bash
    npm run dev
    ```
-4. Open the link (default: `http://localhost:5173`) in your browser to view the application!
+5. Open `http://localhost:5173` in your browser.
+
+---
+
+## ☁️ Cloud Deployment Guide (Vercel & Railway)
+
+To deploy SurveyFlow to the internet, follow this 3-step guide:
+
+### Step 1: Database (Railway)
+1. Go to [Railway.app](https://railway.app) and create a new project.
+2. Select **Provision MySQL**.
+3. Once created, go to the **Variables** tab and copy your `MYSQL_URL` or individual host/user/pass credentials.
+
+### Step 2: Backend (Railway)
+1. In Railway, click **New** -> **GitHub Repo** -> Select `surveyflow`.
+2. Set the **Root Directory** to `backend`.
+3. Add the following environment variables (from your MySQL provision):
+   - `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
+4. Once deployed, Railway will provide you with a **Public URL** (e.g., `https://backend-production.up.railway.app`).
+
+### Step 3: Frontend (Vercel)
+1. Go to [Vercel](https://vercel.com) and import your `surveyflow` repo.
+2. Set the **Root Directory** to `frontend`.
+3. Add an environment variable:
+   - `VITE_API_URL` = `https://your-backend-url.railway.app/api`
+4. Click **Deploy**.
 
 ---
 
 ## 📡 API Documentation
 
-Below is the complete API list. The server runs on `http://localhost:5000` by default.
+The server runs on `http://localhost:5001/api` by default.
 
 | Method | Endpoint | Body Payload | Response | Description |
 |--------|----------|--------------|----------|-------------|
-| **POST** | `/api/surveys` | `{ title: string, description?: string, questions: { question_text: string, question_type: 'mcq'\|'text'\|'rating', options?: string[] }[] }` | `201 Created`, `{ message, surveyId }` | Create a new survey |
-| **GET**  | `/api/surveys` | *None* | `200 OK`, `Survey[]` | Lists all surveys + count |
-| **GET**  | `/api/surveys/:id` | *None* | `200 OK`, `Survey` | Get a specific survey & Qs |
-| **DELETE**| `/api/surveys/:id` | *None* | `200 OK`, `{ message }` | Delete a survey |
-| **POST** | `/api/surveys/:id/responses` | `{ answers: { question_id: number, answer_value: string }[] }` | `201 Created`, `{ message }` | Submit a survey response |
-| **GET**  | `/api/surveys/:id/analytics` | *None* | `200 OK`, `{ totalResponses, perQuestionBreakdown, responsesPerDay }` | Analyzed response payloads |
+| **POST** | `/surveys` | `{ title: string, description: string, questions: [] }` | `201 Created` | Create a new survey |
+| **GET**  | `/surveys` | *None* | `200 OK`, `Survey[]` | Lists all surveys |
+| **GET**  | `/surveys/:id` | *None* | `200 OK`, `Survey` | Get a specific survey |
+| **DELETE**| `/surveys/:id` | *None* | `200 OK` | Delete a survey |
+| **POST** | `/surveys/:id/responses` | `{ answers: [] }` | `201 Created` | Submit a survey response |
+| **GET**  | `/surveys/:id/analytics` | *None* | `200 OK` | Analyzed response payloads |

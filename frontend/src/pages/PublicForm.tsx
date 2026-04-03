@@ -3,6 +3,8 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { Survey } from '../types';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
+
 export default function PublicForm() {
   const { id } = useParams();
   const [survey, setSurvey] = useState<Survey | null>(null);
@@ -15,7 +17,7 @@ export default function PublicForm() {
   useEffect(() => {
     const fetchSurvey = async () => {
       try {
-        const res = await axios.get(`http://localhost:5001/api/surveys/${id}`);
+        const res = await axios.get(`${API_URL}/surveys/${id}`);
         setSurvey(res.data);
       } catch (err) {
         setError('Survey not found or is inactive.');
@@ -49,7 +51,7 @@ export default function PublicForm() {
         answer_value: answers[parseInt(qId)]
       }));
 
-      await axios.post(`http://localhost:5001/api/surveys/${id}/responses`, {
+      await axios.post(`${API_URL}/surveys/${id}/responses`, {
         answers: formattedAnswers
       });
       setSubmitted(true);

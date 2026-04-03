@@ -94,7 +94,7 @@ export const getAnalytics = async (req: Request, res: Response): Promise<void> =
       ORDER BY date ASC
     `, [id]);
 
-    const dateArray = [];
+    const dateArray: { date: string, count: number }[] = [];
     for (let i = 6; i >= 0; i--) {
         const d = new Date();
         d.setDate(d.getDate() - i);
